@@ -1,0 +1,11 @@
+__pycache__/
+*.log
+# everything the engine generates
+skills/paper-cinema/engine/audio/
+skills/paper-cinema/engine/frames/
+skills/paper-cinema/engine/out/
+skills/paper-cinema/engine/raw/
+skills/paper-cinema/engine/screen/
+skills/paper-cinema/engine/tex/
+skills/paper-cinema/engine/meta.json
+skills/paper-cinema/engine/specs.json

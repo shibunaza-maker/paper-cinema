@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Cinema: story shorts made with code</title>
+<meta name="description" content="15 prompts, a Claude skill and the full code for making story shorts with paper characters in a 3D world.">
+<meta property="og:title" content="Paper Cinema"><meta property="og:image" content="https://shibunaza-maker.github.io/paper-cinema/img/film.jpg">
+<link rel="stylesheet" href="site.css"></head><body>
+<div class="wrap"><nav><b>Paper Cinema</b><a href="#prompts">Prompts</a><a href="curve-editor/">Curve editor</a><a href="https://github.com/shibunaza-maker/paper-cinema">Code on GitHub</a></nav>
+<section class="hero"><div><h1>Paper characters. Real 3D sets. Made with code.</h1>
+<p>Fifteen prompts and a complete example film for making story shorts with Claude and Blender. It is free, and it needs no video generator.</p>
+<div class="row"><a class="btn" href="#prompts">See the 15 prompts</a><a class="btn plain" href="#skill">Install the skill</a></div></div>
+<div class="screen"><video src="img/clip.mp4" poster="img/poster.jpg" width="540" height="960" muted loop playsinline controls preload="none" aria-label="Silent clip from The Birth of Cinema: a train bursts out of a cinema screen and the audience jumps back"></video></div></section></div>
+<img class="strip" src="img/film.jpg" width="1600" height="368" alt="Five scenes: the two brothers with their projector, workers leaving a factory, a frightened audience, a crowd in Bombay, and a newspaper advert">
+<section class="paper" id="prompts"><div class="wrap"><h2>The 15 prompts</h2>
+<p>Copy one, replace the <mark style="background:#ffd23c">[highlighted]</mark> parts, and paste it into Claude. Use them in order for a whole film, or pick the one you need.</p><div id="list"></div>
+<noscript><p>Turn on JavaScript to see the prompts here, or read them in <a href="https://github.com/shibunaza-maker/paper-cinema/blob/main/PROMPTS.md">PROMPTS.md</a>.</p></noscript></div></section>
+<section class="dark" id="skill"><div class="wrap"><h2>Install the skill</h2>
+<p>The skill has the paper look ready made: characters, expressions, sets, camera, captions and sound. Run these two commands in Claude Code, then restart Claude.</p>
+<pre>claude plugin marketplace add shibunaza-maker/paper-cinema
+claude plugin install paper-cinema@paper-cinema</pre>
+<p>You also need Blender, Google Chrome, Node.js, Python and Git, which are all free. It has been tested on Windows 10 only. The <a href="https://github.com/shibunaza-maker/paper-cinema#what-you-need">README</a> has the links and the steps.</p></div></section>
+<footer><div class="wrap">MIT licence. The idea of sharing a film as a skill, prompts and a curve editor comes from <a href="https://github.com/paullabs/historias-em-codigo">Histórias em código</a> by LABS.</div></footer>
+<script src="prompts.js"></script><script>
+const list=document.getElementById('list');let box,last;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+PROMPTS.forEach((p,i)=>{if(p.g!==last){last=p.g;const s=el('section','group');s.append(el('h3','',p.g));box=el('div');s.append(box);list.append(s)}
+ const a=el('article','prompt'),h=el('header'),b=el('button','btn','Copy');b.type='button';b.setAttribute('aria-label','Copy prompt: '+p.t);h.append(el('h4','',`${i+1}. ${p.t}`),b);
+ const t=el('p');p.p.split(/(\[[^\]]+\])/).forEach(x=>t.append(/^\[/.test(x)?el('mark','',x):x));a.append(h,t);box.append(a);
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(p.p);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Press Ctrl+C'}setTimeout(()=>b.textContent='Copy',1800)}});
+</script></body></html>

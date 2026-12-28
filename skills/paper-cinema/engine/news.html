@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><script type=module>
+const c=document.createElement('canvas');c.width=1500;c.height=2100;const g=c.getContext('2d');let sd=3;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/2**32};
+g.fillStyle='#e6d8b4';g.fillRect(0,0,1500,2100);for(let i=0;i<900;i++){g.fillStyle=`rgba(110,75,30,${r()*.05})`;g.beginPath();g.arc(r()*1500,r()*2100,r()*90,0,7);g.fill()}
+g.fillStyle='#221a14';g.strokeStyle='#221a14';g.textAlign='center';const T=(s,y,z,f='Georgia',w='bold',m=1000,x=750)=>{g.font=`${w} ${z}px ${f}`;const q=g.measureText(s).width;if(q>m)g.font=`${w} ${z*m/q}px ${f}`;g.fillText(s,x,y)};const L=(x,y,w,n)=>{for(let i=0;i<n;i++){let a=x;g.globalAlpha=.72;while(a<x+w-20){const q=14+r()*46;g.fillRect(a,y+i*21,Math.min(q,x+w-a),8);a+=q+9}g.globalAlpha=1}};
+T('AMUSEMENTS',130,96,'Georgia','bold',900);g.fillRect(60,165,1380,8);g.fillRect(60,182,1380,3);T('BOMBAY, 7TH JULY, 1896',225,34);g.fillRect(60,245,1380,3);
+for(const x of[60,1150]){L(x,290,290,40);L(x,1190,290,40)}g.fillRect(375,270,3,1780);g.fillRect(1122,270,3,1780);
+g.lineWidth=12;g.strokeRect(410,300,680,1130);g.lineWidth=3;g.strokeRect(430,320,640,1090);T("WATSON'S HOTEL",420,60,'Georgia','bold',590);T('THE',500,38);T('CINÉMATOGRAPHE',590,80,'Georgia','bold',590);T('LIVING PHOTOGRAPHIC PICTURES',660,36,'Georgia','italic',580);g.fillRect(560,700,380,4);
+T('THE MARVEL',850,110,'"Arial Black",Impact','bold',600);T('OF THE',935,60,'Georgia','italic bold',580);T('CENTURY!',1055,118,'"Arial Black",Impact','bold',600);g.fillRect(560,1105,380,4);T('ADMISSION',1190,40);T('ONE RUPEE',1270,74,'Georgia','bold',560);T('FOUR SHOWINGS THIS EVENING',1350,30,'Georgia','italic',560);L(415,1490,670,26);
+await new Promise(q=>c.toBlob(async b=>{await fetch('/news.png',{method:'POST',body:b});q()},'image/png'));fetch('/done',{method:'POST',body:''})</script>

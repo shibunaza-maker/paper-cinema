@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><script type=module>
+const img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='/screen/'+s+'.jpg'});
+const K={1:'factory_0096',6:'garden_0135',7:'baby_0027',8:'blanket_0060',10:'sea_0046'},T={};for(const k in K)T[k]=await img(K[k]);const tr=await img('train_0069');
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+function cell(g,i,x,y,w,ht){g.save();g.beginPath();g.roundRect(x,y,w,ht,w*.03);g.clip();if(T[i]){g.filter='grayscale(1) contrast(1.35)';g.drawImage(T[i],x,y,w,ht)}else{g.fillStyle='#b9ae98';g.fillRect(x,y,w,ht);g.strokeStyle='#40372c';g.lineWidth=w*.008;const cx=x+w/2,cy=y+ht/2;g.beginPath();g.moveTo(x,cy);g.lineTo(x+w,cy);g.moveTo(cx,y);g.lineTo(cx,y+ht);g.stroke();for(const r of[.36,.42]){g.beginPath();g.arc(cx,cy,ht*r,0,7);g.stroke()}g.fillStyle='#2a221b';g.font=`bold ${ht*.55}px Georgia`;g.textAlign='center';g.textBaseline='middle';g.fillText(i,cx,cy+ht*.03)}g.restore()}
+const put=(c,n)=>new Promise(r=>c.toBlob(async b=>{await fetch('/'+n,{method:'POST',body:b});r()},'image/png'));
+// strip: 10 pictures across, sprocket holes top and bottom
+const F=512,s=mk(F*10,512),g=s.getContext('2d');g.fillStyle='#1a1210';g.fillRect(0,0,s.width,512);for(let i=0;i<10;i++){cell(g,i+1,i*F+20,84,F-40,344);g.fillStyle='#f0d9ae';for(let k=0;k<4;k++)for(const y of[22,446]){g.beginPath();g.roundRect(i*F+36+k*F/4,y,56,42,10);g.fill()}}await put(s,'strip.png');
+const c=mk(1024,768),h=c.getContext('2d');h.fillStyle='#17110e';h.fillRect(0,0,1024,768);for(let i=0;i<10;i++)cell(h,i+1,34+(i%5)*194,30+(i/5|0)*160,180,140);h.filter='grayscale(1) contrast(1.35)';h.drawImage(tr,292,378,440,330);await put(c,'card.png');
+fetch('/done',{method:'POST',body:''})</script>

@@ -1,0 +1,9 @@
+{
+  "name": "paper-cinema",
+  "description": "Make narrated story shorts with flat paper characters in a real 3D world, using Blender and code.",
+  "version": "1.0.0",
+  "author": { "name": "shibunaza-maker" },
+  "homepage": "https://shibunaza-maker.github.io/paper-cinema/",
+  "repository": "https://github.com/shibunaza-maker/paper-cinema",
+  "license": "MIT"
+}

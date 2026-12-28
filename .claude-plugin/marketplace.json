@@ -1,0 +1,7 @@
+{
+  "name": "paper-cinema",
+  "owner": { "name": "shibunaza-maker" },
+  "plugins": [
+    { "name": "paper-cinema", "source": "./", "description": "Make narrated story shorts with flat paper characters in a real 3D world, using Blender and code." }
+  ]
+}
